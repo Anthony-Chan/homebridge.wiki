@@ -85,11 +85,17 @@ sudo apt-get install libavahi-compat-libdnssd-dev screen
 
 ## Install Homebridge and dependencies
 ```sh
-sudo npm install -g --unsafe-perm homebridge hap-nodejs node-gyp
-cd /usr/lib/node_modules/homebridge/
-sudo npm install --unsafe-perm bignum
-cd mdns
-sudo node-gyp BUILDTYPE=Release rebuild
+sudo su -
+cd ~
+git clone -b smartthings --single-branch https://github.com/Anthony-Chan/homebridge.git
+cd homebridge
+git submodule init
+git submodule update
+npm install mdns
+cd node_modules/mdns/
+npm install
+cd ../../lib/HAP-NodeJS/
+npm install
 ```
 
 ## Proceed as Usual
