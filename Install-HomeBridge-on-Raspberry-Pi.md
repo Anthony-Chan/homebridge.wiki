@@ -94,7 +94,10 @@ git submodule update
 npm install mdns
 cd node_modules/mdns/
 npm install
-cd ../../lib/HAP-NodeJS/
+cd ../../lib
+rm -rf HAP-NodeJS
+git clone https://github.com/KhaosT/HAP-NodeJS.git9
+cd HAP-NodeJS
 npm install
 ```
 
